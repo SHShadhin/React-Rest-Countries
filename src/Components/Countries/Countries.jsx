@@ -1,5 +1,6 @@
 import React, { use } from 'react';
 import Country from '../Country/Country';
+import './Countries.css'
 
                   // destructuring {countriesPromise};
 const Countries = ({ countriesPromise }) => {
@@ -11,11 +12,13 @@ const Countries = ({ countriesPromise }) => {
 
   return (
     <div>
-      <h2 style={{margin:'20px'}}>All Countries : {allCountries.length}</h2>
-      {
-        allCountries.map(country=> <Country key={country.cca3.cca3} country={country}></Country>)
-      }
+      <h2 style={{ margin: '20px' }}>All Countries : {allCountries.length}</h2>
 
+      <div className='countries'>
+        {allCountries.map(country => (
+          <Country key={country.cca3.cca3} country={country}></Country>
+        ))}
+      </div>
     </div>
   );
 };
