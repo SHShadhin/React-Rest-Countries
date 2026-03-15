@@ -1,14 +1,21 @@
 import React, { use } from 'react';
+import Country from '../Country/Country';
 
                   // destructuring {countriesPromise};
 const Countries = ({ countriesPromise }) => {
   const countrisData = use(countriesPromise) // countris data load hocce;
   // console.log(countrisData)// all data pacci.
   const allCountries = countrisData.countries; // sob data theke country gulo ke ber kora hocce.
-  console.log(allCountries); // all country pacci
+  // console.log(allCountries); // all country pacci
+
+
   return (
     <div>
-      <h2>All Countries : {allCountries.length}</h2>
+      <h2 style={{margin:'20px'}}>All Countries : {allCountries.length}</h2>
+      {
+        allCountries.map(country=> <Country key={country.cca3.cca3} country={country}></Country>)
+      }
+
     </div>
   );
 };
